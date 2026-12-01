@@ -16,6 +16,14 @@
     Require all denied
 </Files>
 
+# Only index.php may execute; blocks dropped webshells anywhere under public/
+<FilesMatch "\.(php[0-9]?|phtml|phar|inc)$">
+    Require all denied
+</FilesMatch>
+<Files "index.php">
+    Require all granted
+</Files>
+
 # Disable directory listing
 Options -Indexes
 
