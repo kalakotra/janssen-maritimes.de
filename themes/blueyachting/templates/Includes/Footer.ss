@@ -2,7 +2,7 @@
 	<div class="container pt-5">
 		<div class="row py-5">
 			<div class="col-12 pt-5 mt-5">
-				<% loop getMyClass("HomePage").limit(1) %>$OurNewsletter<% end_loop %>
+				<% cached $PartialCacheKey('footer-newsletter-text') %><% loop getMyClass("HomePage").limit(1) %>$OurNewsletter<% end_loop %><% end_cached %>
 			</div>
 			<div class="col-12 py-5">
 				$NewsletterFormasdf
@@ -21,6 +21,7 @@
 				$SiteConfig.FooterText2
 			</div>
 			<div class="col-12 col-lg-4">
+				<% cached $PartialCacheKey('footer-nav') %>
 				<div class="row no-gutters">
 					<div class="col-12 col-md-6 col-lg-4 pb-4" >
 						<% loop Menu(1) %>
@@ -42,6 +43,7 @@
 						<% end_loop %>
 					</div>
 				</div>
+				<% end_cached %>
 			</div>
 		</div>
 	</div>
