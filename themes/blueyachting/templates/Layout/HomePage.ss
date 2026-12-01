@@ -1,4 +1,4 @@
-<main class="aditional-content-bg">
+<div class="aditional-content-bg">
 	<div class="container">
 		<div class="row pt-5 justify-content-between">
 			<% if ContentTitle %>
@@ -37,7 +37,7 @@
 			</div>
 		</div>
 	</div>
-</main>
+</div>
 
 <section>
 	<div class="container pb-5">

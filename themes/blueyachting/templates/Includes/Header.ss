@@ -15,12 +15,12 @@
 				</div>
 				<% if $SiteConfig.Email %>
 					<div class="col-auto text-right">
-						<a href="mailto:$SiteConfig.Email" class="text-white"><i class="fas fa-envelope"></i><span class="d-none d-md-inline"> $SiteConfig.Email</span></a>
+						<a href="mailto:$SiteConfig.Email" class="text-white" aria-label="E-Mail an $SiteConfig.Email.ATT"><i class="fas fa-envelope"></i><span class="d-none d-md-inline"> $SiteConfig.Email</span></a>
 					</div>
 				<% end_if %>
 				<% if $SiteConfig.Telephone %>
 					<div class="col-auto text-right">
-						<a href="tel:$SiteConfig.TelephoneLink" class="text-white"><i class="fas fa-phone-square-alt"></i><span class="d-none d-md-inline"> $SiteConfig.Telephone</span></a>
+						<a href="tel:$SiteConfig.TelephoneLink" class="text-white" aria-label="Anrufen: $SiteConfig.Telephone.ATT"><i class="fas fa-phone-square-alt"></i><span class="d-none d-md-inline"> $SiteConfig.Telephone</span></a>
 					</div>
 				<% end_if %>
 				<div class="col-auto">

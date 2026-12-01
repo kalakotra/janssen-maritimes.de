@@ -1,4 +1,4 @@
-<main>
+<div>
 	<div class="container">
 		<div class="row pt-5 justify-content-between">
 			<% if ContentTitle %>
@@ -34,7 +34,7 @@
 			</div>
 		</div>
 	</div>
-</main>
+</div>
 
 <% cached $PartialCacheKey('holder-children', 1) %>
 <% if Children %>

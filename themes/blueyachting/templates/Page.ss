@@ -45,16 +45,16 @@ Silverstripe Theme By Brandfisher - www.brandfisher.de
 <nav class="skipnav" aria-label="Skipnavigation">
 	<ul>
 		<li><a href="{$Link}#header-nav" class="sr-only-focusable">Zur Hauptnavigation</a></li>
-		<li><a href="{$Link}#main-content" class="sr-only-focusable">Zur Inhalt</a></li>
+		<li><a href="{$Link}#main-content" class="sr-only-focusable">Zum Inhalt</a></li>
 		<li><a href="{$Link}#footer" class="sr-only-focusable">Zur Fußnavigation</a></li>
 	</ul>
 </nav>
 <% include Header %>
 <% include Slider %>
 <% include BreadCrumbs %>
-<div id="main-content" role="main">
+<main id="main-content">
 $Layout
-</div>
+</main>
 <% include Footer %>
 
 <script defer src="https://app.jurafox.de/bot/ccLoader/8d27e1ba2c853c8d2357ea89aa7facee/6d50958bfbc68445801477bc1e4ff6d8"></script>

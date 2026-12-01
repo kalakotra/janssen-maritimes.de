@@ -1,4 +1,4 @@
-<main>
+<div>
 	<div class="container">
 		<div class="row pt-5 justify-content-between">
 			<% if Parent.HolderLogo %>
@@ -48,7 +48,7 @@
 			</div>
 		<% end_if %>
 	</div>
-</main>
+</div>
 
 <% if Video %>
 	<section class="bg-light">

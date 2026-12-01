@@ -42,7 +42,7 @@
 					<% end_loop %>
 					<li class="text-center py-5">
 						<% if $SiteConfig.Telephone %><a href="tel:$SiteConfig.TelephoneLink" class="px-3"><i class="fas fa-phone-alt fa-2x"></i><span class="d-none-special"> $SiteConfig.Telephone</span></a><% end_if %>
-						<% if $SiteConfig.Email %><a href="mailto://$SiteConfig.Email" class="px-3"><i class="fas fa-envelope fa-2x"></i><span class="d-none-special"> $SiteConfig.Email</span></a><% end_if %>
+						<% if $SiteConfig.Email %><a href="mailto:$SiteConfig.Email" class="px-3"><i class="fas fa-envelope fa-2x"></i><span class="d-none-special"> $SiteConfig.Email</span></a><% end_if %>
 					</li>
 					<li class="text-center">
 						<% if $SiteConfig.Facebook %>

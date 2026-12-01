@@ -1,4 +1,4 @@
-<main>
+<div>
 	<div class="container">
 		<div class="row pt-5 justify-content-between">
 			
@@ -16,7 +16,7 @@
 			
 		</div>
 	</div>
-</main>
+</div>
 
 <% if AllChildren %>
 	<section class="bg-light">
