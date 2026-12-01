@@ -8,9 +8,10 @@ Silverstripe Theme By Brandfisher - www.brandfisher.de
 <html lang="$ContentLocale">
 <head>
 	<% base_tag %>
-	<title><% if $MetaTitle %>$MetaTitle<% else %>$Title<% end_if %> &raquo; $SiteConfig.Title</title>
-	<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=0, viewport-fit=cover">
+	<title>$SeoTitle.XML</title>
+	<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=5, user-scalable=1, viewport-fit=cover">
 	$MetaTags(false)
+	<% include SeoHead %>
 
 	<link rel="preload" href="$resourceURL('themes/blueyachting/webfonts/fa-brands-400.woff2')" as="font" type="font/woff2" crossorigin="anonymous">
 	<link rel="preload" href="$resourceURL('themes/blueyachting/webfonts/fa-solid-900.woff2')" as="font" type="font/woff2" crossorigin="anonymous">
@@ -27,13 +28,6 @@ Silverstripe Theme By Brandfisher - www.brandfisher.de
 	<meta name="msapplication-TileColor" content="#ffffff">
 	<meta name="theme-color" content="#ffffff">
 
-	<meta property="og:type" content="website">
-	<meta property="og:image" content="$BaseHref/og-image.jpg">
-	<meta property="og:image:width" content="189">
-	<meta property="og:image:height" content="99">
-	<meta property="og:title" content="Janssen-Maritimes">
-	<meta property="og:description" content="seit mehr als 35 Jahren ein Begriff f&uuml;r Qualit&auml;t im Wassersport &ndash; bietet eine breite Palette an Wassersport- und Bootszubeh&ouml;r, Schlauchbooten, Motoren, Bootstechnik, Elektronik, Funktionsbekleidung, Service und vielem mehr.">
-	<meta property="og:url" content="$BaseHref">
 
 	<!-- Google Tag Manager -->
 	<script type="dont/load">(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':

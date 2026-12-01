@@ -1,0 +1,57 @@
+---
+Name: app-seo
+After:
+  - '#coreroutes'
+  - '#googlesitemaproutes'
+---
+# Technical SEO (YWLI 2026-12-01, ported from blue-yachting.de)
+SilverStripe\CMS\Model\SiteTree:
+  extensions:
+    - App\Seo\SeoPageExtension
+  hreflang_map:
+    de_DE: 'de'
+    en_US: 'en'
+
+SilverStripe\SiteConfig\SiteConfig:
+  extensions:
+    - App\Seo\SeoSiteConfigExtension
+
+SilverStripe\Control\Director:
+  rules:
+    'robots.txt': 'App\Seo\RobotsTxtController'
+
+SilverStripe\Core\Injector\Injector:
+  SilverStripe\Control\Director:
+    properties:
+      Middlewares:
+        LegacyRedirectMiddleware: '%$App\Seo\LegacyRedirectMiddleware'
+
+# Removed URLs → new target (paths without leading/trailing slash, lower case).
+App\Seo\LegacyRedirectMiddleware:
+  redirects: []
+
+# Meta Editor: edit the MetaTitle field instead of the page title.
+Axllent\MetaEditor\MetaEditor:
+  meta_title_field: 'MetaTitle'
+  meta_title_min_length: 30
+  meta_title_max_length: 60
+  meta_description_min_length: 120
+  meta_description_max_length: 158
+
+# Sub-sitemap URLs (sitemap.xml/sitemap/…/de_DE) must answer 200 directly, not 301 to a trailing slash.
+Axllent\TrailingSlash\Middleware\TrailingSlashRedirector:
+  ignore_paths:
+    - 'sitemap.xml'
+
+# Sitemap: never list system pages.
+Wilr\GoogleSitemaps\GoogleSitemap:
+  use_show_in_search: true
+---
+Name: app-seo-live
+After:
+  - '#app-seo'
+Only:
+  environment: 'live'
+---
+SilverStripe\Control\Session:
+  cookie_secure: true
