@@ -13,16 +13,15 @@ Silverstripe Theme By Brandfisher - www.brandfisher.de
 	$MetaTags(false)
 	<% include SeoHead %>
 
-	<% if $ClassName == 'HomePage' %>
+	<% if $ClassName == 'HomePage' || $ClassName == 'BooteHolder' %>
 		<% with $Slide.First %>
 			<% if $Image %>
+				<link rel="preload" as="image" type="image/webp" media="(max-width: 425px)" imagesrcset="$Image.FocusFill(450,650).Convert('webp').URL 1x, $Image.FocusFill(620,895).Convert('webp').URL 1.5x" fetchpriority="high">
 				<link rel="preload" as="image" type="image/webp" media="(min-width: 1201px)" href="$Image.FocusFill(1920,1000).Convert('webp').URL" fetchpriority="high">
 			<% end_if %>
 		<% end_with %>
 	<% end_if %>
 
-	<link rel="preload" href="$resourceURL('themes/blueyachting/webfonts/CeraPro-Bold.woff')" as="font" type="font/woff" crossorigin="anonymous">
-	<link rel="preload" href="$resourceURL('themes/blueyachting/webfonts/CeraPro-Regular.woff')" as="font" type="font/woff" crossorigin="anonymous">
 
 	<link rel="apple-touch-icon" sizes="60x60" href="/apple-touch-icon.png">
 	<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
