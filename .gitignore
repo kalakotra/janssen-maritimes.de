@@ -9,3 +9,6 @@
 *.sql
 *.gz
 *.log
+
+# YWLI content changesets (local only)
+/.ywli/
