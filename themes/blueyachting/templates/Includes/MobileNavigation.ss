@@ -2,7 +2,7 @@
 <div class="container h-100">
 	<div class="row">
 		<div class="col-8 py-3">
-			<a href="home/"><img src="$resourceURL('themes/blueyachting/images/janssen-maritimes-logo.svg')" alt="Janssen Maritimes logo" class="logo" /></a>
+			<a href="$BaseHref" rel="home"><img src="$resourceURL('themes/blueyachting/images/janssen-maritimes-logo.svg')" alt="Janssen Maritimes logo" class="logo" width="1045" height="205" /></a>
 		</div>
 		<div class="col-4 align-self-center text-right">
 			<button class="hamburger hamburger--squeeze" type="button">
@@ -41,18 +41,18 @@
 						</li>
 					<% end_loop %>
 					<li class="text-center py-5">
-						<% if $SiteConfig.Telephone %><a href="tel://$SiteConfig.TelephoneLink" class="px-3"><i class="fas fa-phone-alt fa-2x"></i><span class="d-none-special"> $SiteConfig.Telephone</span></a><% end_if %>
-						<% if $SiteConfig.Email %><a href="mailto://$SiteConfig.Email" class="px-3"><i class="fas fa-envelope fa-2x"></i><span class="d-none-special"> $SiteConfig.Email</span></a><% end_if %>
+						<% if $SiteConfig.Telephone %><a href="tel:$SiteConfig.TelephoneLink" class="px-3"><i class="fas fa-phone-alt fa-2x"></i><span class="d-none-special"> $SiteConfig.Telephone</span></a><% end_if %>
+						<% if $SiteConfig.Email %><a href="mailto:$SiteConfig.Email" class="px-3"><i class="fas fa-envelope fa-2x"></i><span class="d-none-special"> $SiteConfig.Email</span></a><% end_if %>
 					</li>
 					<li class="text-center">
 						<% if $SiteConfig.Facebook %>
-							<a href="$SiteConfig.Facebook" rel="nofolow" class="pr-1 text-white"><i class="fab fa-facebook  fa-2x"></i><span class="d-none-special">facebook</span></a>
+							<a href="$SiteConfig.Facebook" rel="nofollow noopener" target="_blank" class="pr-1 text-white"><i class="fab fa-facebook  fa-2x"></i><span class="d-none-special">facebook</span></a>
 						<% end_if %>
 						<% if $SiteConfig.Twitter %>
-							<a href="$SiteConfig.Twitter" rel="nofolow" class="pr-1 text-white"><i class="fab fa-twitter  fa-2x"></i><span class="d-none-special">twitter</span></a>
+							<a href="$SiteConfig.Twitter" rel="nofollow noopener" target="_blank" class="pr-1 text-white"><i class="fab fa-twitter  fa-2x"></i><span class="d-none-special">twitter</span></a>
 						<% end_if %>
 						<% if $SiteConfig.Instagram %>
-							<a href="$SiteConfig.Instagram" rel="nofolow" class="pr-1 text-white"><i class="fab fa-instagram  fa-2x"></i><span class="d-none-special">instagram</span></a>
+							<a href="$SiteConfig.InstagramURL" rel="nofollow noopener" target="_blank" class="pr-1 text-white"><i class="fab fa-instagram  fa-2x"></i><span class="d-none-special">instagram</span></a>
 						<% end_if %>
 					</li>
 				</ul>

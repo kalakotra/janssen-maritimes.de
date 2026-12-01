@@ -8,16 +8,22 @@ Silverstripe Theme By Brandfisher - www.brandfisher.de
 <html lang="$ContentLocale">
 <head>
 	<% base_tag %>
-	<title><% if $MetaTitle %>$MetaTitle<% else %>$Title<% end_if %> &raquo; $SiteConfig.Title</title>
-	<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=0, viewport-fit=cover">
+	<title>$SeoTitle.XML</title>
+	<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=5, user-scalable=1, viewport-fit=cover">
 	$MetaTags(false)
+	<% include SeoHead %>
 
-	<link rel="preload" href="$resourceURL('themes/blueyachting/webfonts/fa-brands-400.woff2')" as="font" type="font/woff2" crossorigin="anonymous">
-	<link rel="preload" href="$resourceURL('themes/blueyachting/webfonts/fa-solid-900.woff2')" as="font" type="font/woff2" crossorigin="anonymous">
+	<% if $ClassName == 'HomePage' || $ClassName == 'BooteHolder' %>
+		<% with $Slide.First %>
+			<% if $Image %>
+				<link rel="preload" as="image" type="image/webp" media="(max-width: 425px)" imagesrcset="$Image.FocusFill(450,650).Convert('webp').URL 1x, $Image.FocusFill(620,895).Convert('webp').URL 1.5x" fetchpriority="high">
+				<link rel="preload" as="image" type="image/webp" media="(min-width: 1201px)" href="$Image.FocusFill(1920,1000).Convert('webp').URL" fetchpriority="high">
+			<% end_if %>
+		<% end_with %>
+	<% end_if %>
 
-	<link rel="preload" href="$resourceURL('themes/blueyachting/webfonts/CeraPro-Medium.woff')" as="font" type="font/woff" crossorigin="anonymous">
-	<link rel="preload" href="$resourceURL('themes/blueyachting/webfonts/CeraPro-Bold.woff')" as="font" type="font/woff" crossorigin="anonymous">
-	<link rel="preload" href="$resourceURL('themes/blueyachting/webfonts/CeraPro-Regular.woff')" as="font" type="font/woff" crossorigin="anonymous">
+
+	<link rel="preload" href="/_resources/themes/blueyachting/webfonts/CeraPro-Regular.woff2" as="font" type="font/woff2" crossorigin="anonymous">
 
 	<link rel="apple-touch-icon" sizes="60x60" href="/apple-touch-icon.png">
 	<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
@@ -27,13 +33,6 @@ Silverstripe Theme By Brandfisher - www.brandfisher.de
 	<meta name="msapplication-TileColor" content="#ffffff">
 	<meta name="theme-color" content="#ffffff">
 
-	<meta property="og:type" content="website">
-	<meta property="og:image" content="$BaseHref/og-image.jpg">
-	<meta property="og:image:width" content="189">
-	<meta property="og:image:height" content="99">
-	<meta property="og:title" content="Janssen-Maritimes">
-	<meta property="og:description" content="seit mehr als 35 Jahren ein Begriff f&uuml;r Qualit&auml;t im Wassersport &ndash; bietet eine breite Palette an Wassersport- und Bootszubeh&ouml;r, Schlauchbooten, Motoren, Bootstechnik, Elektronik, Funktionsbekleidung, Service und vielem mehr.">
-	<meta property="og:url" content="$BaseHref">
 
 	<!-- Google Tag Manager -->
 	<script type="dont/load">(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
@@ -48,18 +47,18 @@ Silverstripe Theme By Brandfisher - www.brandfisher.de
 <nav class="skipnav" aria-label="Skipnavigation">
 	<ul>
 		<li><a href="{$Link}#header-nav" class="sr-only-focusable">Zur Hauptnavigation</a></li>
-		<li><a href="{$Link}#main-content" class="sr-only-focusable">Zur Inhalt</a></li>
+		<li><a href="{$Link}#main-content" class="sr-only-focusable">Zum Inhalt</a></li>
 		<li><a href="{$Link}#footer" class="sr-only-focusable">Zur Fußnavigation</a></li>
 	</ul>
 </nav>
 <% include Header %>
 <% include Slider %>
 <% include BreadCrumbs %>
-<div id="main-content" role="main">
+<main id="main-content">
 $Layout
-</div>
+</main>
 <% include Footer %>
 
-<script src="https://app.jurafox.de/bot/ccLoader/8d27e1ba2c853c8d2357ea89aa7facee/6d50958bfbc68445801477bc1e4ff6d8"></script>
+<script defer src="https://app.jurafox.de/bot/ccLoader/8d27e1ba2c853c8d2357ea89aa7facee/6d50958bfbc68445801477bc1e4ff6d8"></script>
 </body>
 </html>

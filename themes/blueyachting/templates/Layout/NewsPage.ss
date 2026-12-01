@@ -1,4 +1,4 @@
-<main>
+<div>
 	<div class="container">
 		<div class="row pt-5 justify-content-between">
 			<% if ContentImage %>
@@ -41,7 +41,7 @@
 			<% end_if %>
 		</div>
 	</div>
-</main>
+</div>
 
 <% with Parent %>
 <section class="bg-light">

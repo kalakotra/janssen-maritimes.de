@@ -447,3 +447,19 @@ a[href$=".pdf"]::after {
     white-space: nowrap !important;
     width: 1px !important;
 }
+/* WCAG 1.4.1: links inside running text must not rely on colour alone (axe link-in-text-block) */
+main p a:not(.btn),
+main li a:not(.btn),
+main td a:not(.btn) {
+	text-decoration: underline;
+	text-underline-offset: 0.15em;
+}
+
+/* Logo carries width/height for layout stability (CLS); keep it fluid */
+.brand img,
+#mobileMenu img.logo {
+	height: auto;
+}
+img.header-image {
+	height: auto;
+}

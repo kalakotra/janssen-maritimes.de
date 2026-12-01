@@ -16,6 +16,14 @@
     Require all denied
 </Files>
 
+# Only index.php may execute; blocks dropped webshells anywhere under public/
+<FilesMatch "\.(php[0-9]?|phtml|phar|inc)$">
+    Require all denied
+</FilesMatch>
+<Files "index.php">
+    Require all granted
+</Files>
+
 # Disable directory listing
 Options -Indexes
 
@@ -108,3 +116,13 @@ ErrorDocument 500 /assets/error-500.html
         Header append Vary User-Agent
     </IfModule>
 </IfModule>
+
+<IfModule mod_headers.c>
+    # Security headers (YWLI). HSTS only over HTTPS.
+    Header always set Strict-Transport-Security "max-age=31536000" env=HTTPS
+    Header always set X-Content-Type-Options "nosniff"
+    Header always set Referrer-Policy "strict-origin-when-cross-origin"
+    Header always unset X-Powered-By
+    Header unset X-Powered-By
+</IfModule>
+

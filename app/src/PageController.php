@@ -58,29 +58,28 @@ namespace {
                 $css[] = $myThemePath.'css/reset.css';
                 $css[] = $myThemePath.'css/fonts.css';
                 $css[] = $myThemePath.'css/font-size.css';
+                $css[] = $myThemePath.'css/hamburgers.min.css';                 // hamburger menu: sizes the mobile header (CLS)
                 Requirements::combine_files('styles.css', $css, ["media"=>"all"]);
                 Requirements::process_combined_files();
 
                 $css = [];
                 $css[] = $myThemePath.'css/jquery.fancybox.min.css';            // fancybox popup
                 $css[] = $myThemePath.'css/aos.css';                            // animate on scroll
-                $css[] = $myThemePath.'css/hamburgers.min.css';                 // hamburger menu
                 $css[] = $myThemePath.'css/all.min.css';                        // fontawesome
-                Requirements::combine_files('plugins.css', $css, ["media"=>"all"]);
+                Requirements::combine_files('plugins.css', $css, [
+                    'media' => 'print',
+                    'onload' => "this.media='all'",
+                ]);
                 Requirements::process_combined_files();
 
                 $js = [];
                 $js[] = $myThemePath.'javascript/jquery-3.5.1.min.js';
-                Requirements::combine_files('jquery.js', $js);
-                Requirements::process_combined_files();
-
-                $js = [];
                 $js[] = $myThemePath.'javascript/popper.min.js';
                 $js[] = $myThemePath.'javascript/bootstrap.min.js';
                 $js[] = $myThemePath.'javascript/aos.js';
                 $js[] = $myThemePath.'javascript/jquery.fancybox.min.js';
                 $js[] = $myThemePath.'javascript/script.js';
-                Requirements::combine_files('javascripts.js', $js, ["async"=>true, "defer" => true]);
+                Requirements::combine_files('javascripts.js', $js, ['defer' => true]);
                 Requirements::process_combined_files();
             }
         }
@@ -90,12 +89,21 @@ namespace {
             return $myClass::get();
         }
 
+        /**
+         * Absolute link to the privacy policy page (relative "datenschutz/" resolved to a 404).
+         */
+        public function privacyPolicyLink(): string
+        {
+            $page = \SilverStripe\CMS\Model\SiteTree::get()->filter('URLSegment', 'datenschutz')->first();
+            return $page ? htmlspecialchars($page->Link(), ENT_QUOTES) : '';
+        }
+
         public function NewsletterForm() { 
             $myTM = $this->getMyClass("BooteHolder")->filter(["ShowOnHomeLogo" => "1"]);
             $fields = FieldList::create( 
                 EmailField::create('Email', 'Email')->setAttribute("placeholder", "Email")->addExtraClass("hide-label"), 
                 DropdownField::create('Trademark', 'Trademark', $myTM->map())->setEmptyString(_t("NewsletterForm.Trademark","Welche Marken interessieren Sie?"))->addExtraClass("mb-0")->addExtraClass("hide-label"),
-                CheckboxField::create("datenschutz", DBField::create_field("HTMLFragment", 'Ich habe die <a href="datenschutz/" target="_blank" class="text-white"><u>Datenschutzerklärung</u></a> gelesen und akzeptiere sie.'))->addExtraClass("text-white")
+                CheckboxField::create("datenschutz", DBField::create_field("HTMLFragment", 'Ich habe die <a href="' . $this->privacyPolicyLink() . '" target="_blank" class="text-white"><u>Datenschutzerklärung</u></a> gelesen und akzeptiere sie.'))->addExtraClass("text-white")
             ); 
 
             $actions = FieldList::create( 
@@ -121,7 +129,7 @@ namespace {
             $fields = FieldList::create( 
                 CheckboxSetField::create('Products', 'Ausgewählte Produkte', $myProducts->map()),
                 EmailField::create('Email', 'Email')->setAttribute("placeholder", "Email")->addExtraClass("hide-label"), 
-                CheckboxField::create("datenschutz", DBField::create_field("HTMLFragment", 'Ich habe die <a href="datenschutz/" target="_blank" ><u>Datenschutzerklärung</u></a> gelesen und akzeptiere sie.'))
+                CheckboxField::create("datenschutz", DBField::create_field("HTMLFragment", 'Ich habe die <a href="' . $this->privacyPolicyLink() . '" target="_blank" ><u>Datenschutzerklärung</u></a> gelesen und akzeptiere sie.'))
             ); 
 
             $actions = FieldList::create( 

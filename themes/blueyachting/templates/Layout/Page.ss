@@ -1,4 +1,4 @@
-<main>
+<div>
 	<div class="container">
 		<div class="row pt-5 justify-content-between">
 			<% if ContentTitle %>
@@ -29,4 +29,4 @@
 			<% end_if %>
 		</div>
 	</div>
-</main>
+</div>

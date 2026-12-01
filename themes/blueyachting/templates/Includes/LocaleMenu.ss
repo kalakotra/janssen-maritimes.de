@@ -1,5 +1,5 @@
 <% if $Locales %>
-    <nav class="language">
+    <nav class="language" aria-label="Sprache / Language">
         <ul>
             <% loop $Locales %>
                 <li class="$LinkingMode">
