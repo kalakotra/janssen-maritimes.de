@@ -13,10 +13,14 @@ Silverstripe Theme By Brandfisher - www.brandfisher.de
 	$MetaTags(false)
 	<% include SeoHead %>
 
-	<link rel="preload" href="$resourceURL('themes/blueyachting/webfonts/fa-brands-400.woff2')" as="font" type="font/woff2" crossorigin="anonymous">
-	<link rel="preload" href="$resourceURL('themes/blueyachting/webfonts/fa-solid-900.woff2')" as="font" type="font/woff2" crossorigin="anonymous">
+	<% if $ClassName == 'HomePage' %>
+		<% with $Slide.First %>
+			<% if $Image %>
+				<link rel="preload" as="image" type="image/webp" media="(min-width: 1201px)" href="$Image.FocusFill(1920,1000).Convert('webp').URL" fetchpriority="high">
+			<% end_if %>
+		<% end_with %>
+	<% end_if %>
 
-	<link rel="preload" href="$resourceURL('themes/blueyachting/webfonts/CeraPro-Medium.woff')" as="font" type="font/woff" crossorigin="anonymous">
 	<link rel="preload" href="$resourceURL('themes/blueyachting/webfonts/CeraPro-Bold.woff')" as="font" type="font/woff" crossorigin="anonymous">
 	<link rel="preload" href="$resourceURL('themes/blueyachting/webfonts/CeraPro-Regular.woff')" as="font" type="font/woff" crossorigin="anonymous">
 
@@ -54,6 +58,6 @@ $Layout
 </div>
 <% include Footer %>
 
-<script src="https://app.jurafox.de/bot/ccLoader/8d27e1ba2c853c8d2357ea89aa7facee/6d50958bfbc68445801477bc1e4ff6d8"></script>
+<script defer src="https://app.jurafox.de/bot/ccLoader/8d27e1ba2c853c8d2357ea89aa7facee/6d50958bfbc68445801477bc1e4ff6d8"></script>
 </body>
 </html>
