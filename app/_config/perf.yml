@@ -24,3 +24,6 @@ SilverStripe\Core\Injector\Injector:
   Wilr\GoogleSitemaps\Control\GoogleSitemapController:
     class: App\Perf\CachedSitemapController
 
+
+BlogHolder:
+  posts_per_page: 12
