@@ -454,3 +454,12 @@ main td a:not(.btn) {
 	text-decoration: underline;
 	text-underline-offset: 0.15em;
 }
+
+/* Logo carries width/height for layout stability (CLS); keep it fluid */
+.brand img,
+#mobileMenu img.logo {
+	height: auto;
+}
+img.header-image {
+	height: auto;
+}

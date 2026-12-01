@@ -58,13 +58,13 @@ namespace {
                 $css[] = $myThemePath.'css/reset.css';
                 $css[] = $myThemePath.'css/fonts.css';
                 $css[] = $myThemePath.'css/font-size.css';
+                $css[] = $myThemePath.'css/hamburgers.min.css';                 // hamburger menu: sizes the mobile header (CLS)
                 Requirements::combine_files('styles.css', $css, ["media"=>"all"]);
                 Requirements::process_combined_files();
 
                 $css = [];
                 $css[] = $myThemePath.'css/jquery.fancybox.min.css';            // fancybox popup
                 $css[] = $myThemePath.'css/aos.css';                            // animate on scroll
-                $css[] = $myThemePath.'css/hamburgers.min.css';                 // hamburger menu
                 $css[] = $myThemePath.'css/all.min.css';                        // fontawesome
                 Requirements::combine_files('plugins.css', $css, [
                     'media' => 'print',

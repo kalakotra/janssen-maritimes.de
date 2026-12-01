@@ -2,7 +2,7 @@
 <div class="container h-100">
 	<div class="row">
 		<div class="col-8 py-3">
-			<a href="$BaseHref" rel="home"><img src="$resourceURL('themes/blueyachting/images/janssen-maritimes-logo.svg')" alt="Janssen Maritimes logo" class="logo" /></a>
+			<a href="$BaseHref" rel="home"><img src="$resourceURL('themes/blueyachting/images/janssen-maritimes-logo.svg')" alt="Janssen Maritimes logo" class="logo" width="1045" height="205" /></a>
 		</div>
 		<div class="col-4 align-self-center text-right">
 			<button class="hamburger hamburger--squeeze" type="button">

@@ -33,7 +33,7 @@
 		<div class="row align-items-center  py-3">
 			<div class="col-8 col-xxl-2">
 				<a href="$BaseHref" class="brand" rel="home">
-					<img src="$resourceURL('themes/blueyachting/images/janssen-maritimes-logo.svg')" alt="Janssen Maritimes logo" />
+					<img src="$resourceURL('themes/blueyachting/images/janssen-maritimes-logo.svg')" alt="Janssen Maritimes logo" width="1045" height="205" />
 				</a>
 			</div>
 			<div class="col-12 col-xxl-10 d-none d-xxl-block">
